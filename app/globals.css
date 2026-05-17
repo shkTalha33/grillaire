@@ -1,4 +1,4 @@
-﻿/* ===== reset.css ===== */
+/* ===== reset.css ===== */
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -2992,4 +2992,183 @@ TABLE OF CONTENTS
 }
 
 
+/* -------------------------------------------------------
+                     AR / QR BUTTON
+-------------------------------------------------------- */
+
+/* Layout wrapper for View detail + AR button side-by-side */
+.menu-item-actions {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 14px;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+}
+
+/* Wrapper that provides positioning context for the QR panel */
+.ar-qr-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* The "View in AR" button shown on menu items */
+.ar-qr-btn {
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    background: linear-gradient(135deg, #e07b39 0%, #c9522a 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-transition: opacity 0.2s, -webkit-transform 0.15s;
+            transition: opacity 0.2s, transform 0.15s;
+    line-height: 1;
+}
+
+.ar-qr-btn:hover {
+    opacity: 0.88;
+    -webkit-transform: translateY(-1px);
+            transform: translateY(-1px);
+}
+
+.ar-qr-btn:active {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+}
+
+.ar-qr-btn-icon {
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+
+/* Floating QR panel */
+.ar-qr-panel {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 0;
+    z-index: 9999;
+    -webkit-animation: arQrFadeIn 0.2s ease;
+            animation: arQrFadeIn 0.2s ease;
+}
+
+@-webkit-keyframes arQrFadeIn {
+    from { opacity: 0; -webkit-transform: translateY(8px); transform: translateY(8px); }
+    to   { opacity: 1; -webkit-transform: translateY(0);   transform: translateY(0); }
+}
+
+@keyframes arQrFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.ar-qr-panel-inner {
+    position: relative;
+    background: #111111;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    width: 280px;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    -webkit-box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+}
+
+.ar-qr-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 6px;
+    line-height: 1;
+    -webkit-transition: color 0.15s;
+            transition: color 0.15s;
+}
+
+.ar-qr-close:hover {
+    color: #ffffff;
+}
+
+.ar-qr-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+}
+
+.ar-qr-canvas {
+    /* Sized to exactly match QR_SIZE (220px) + padding */
+    width: 240px;
+    height: 240px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    /* Flex-center in case library adds extra wrapper */
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+}
+
+/* canvas element — must fill the box, canvas ignores max-width */
+.ar-qr-canvas canvas {
+    display: block !important;
+    width: 220px !important;
+    height: 220px !important;
+}
+
+/* img fallback (IE) */
+.ar-qr-canvas img {
+    display: none !important;
+}
+
+.ar-qr-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 10px;
+}
+
+/* Menu detail page: AR button sits inline with existing actions */
+.menu-detail-actions .ar-qr-wrapper {
+    display: -webkit-inline-box;
+    display: -ms-inline-flexbox;
+    display: inline-flex;
+}
+
+/* Flip panel to right-align on mobile so it doesn't bleed off-screen */
+@media all and (max-width: 480px) {
+    .ar-qr-panel {
+        left: auto;
+        right: 0;
+    }
+}
 

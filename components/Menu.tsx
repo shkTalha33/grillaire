@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { getMenuItemsBySlugs, menuSections, type MenuItem as MenuItemType } from '@/lib/menu-items';
+import QRCodeButton from './QRCodeButton';
+
 
 function MenuItem({ item }: { item: MenuItemType }) {
   return (
@@ -21,7 +23,11 @@ function MenuItem({ item }: { item: MenuItemType }) {
         </div>
         <p>{item.shortDescription}</p>
         <p className="menu-ingredients">{item.ingredients.join(', ')}</p>
-        <Link className="menu-detail-link" href={`/menu/${item.slug}`}>View detail</Link>
+        <div className="menu-item-actions">
+          <Link className="menu-detail-link" href={`/menu/${item.slug}`}>View detail</Link>
+          <QRCodeButton dishSlug={item.slug} />
+        </div>
+
       </div>
       {/*/.item-product-text*/}
     </div>

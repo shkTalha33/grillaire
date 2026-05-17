@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation';
 import ClientScripts from '@/components/ClientScripts';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import QRCodeButton from '@/components/QRCodeButton';
 import ScrollTop from '@/components/ScrollTop';
 import { getMenuItemBySlug, getRelatedMenuItems, menuItems } from '@/lib/menu-items';
+
 
 type MenuDetailPageProps = {
   params: Promise<{
@@ -103,7 +105,9 @@ export default async function MenuDetailPage({ params }: MenuDetailPageProps) {
               <div className="menu-detail-actions">
                 <Link className="popup" href="/#book-a-table">book a table</Link>
                 <Link className="menu-back-link" href="/#menu">Back to menu</Link>
+                <QRCodeButton dishSlug={item.slug} />
               </div>
+
             </div>
           </div>
 
